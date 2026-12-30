@@ -106,6 +106,7 @@ main{padding:0 0 10px}
 .grp{margin:14px 0 4px;font-weight:900;font-size:18px;color:var(--o)}
 .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .it .nm{flex:1;font-weight:800;font-size:17px;line-height:1.35}
+.was{display:block;font-size:13px;color:#8a5a44;font-weight:800;text-align:center}
 .it .pr{font-weight:900;color:var(--o);white-space:nowrap;font-size:16px}
 .hot{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;background:#ffe2cf;color:#b3410a;font-size:12px;font-weight:900;vertical-align:2px}
 .var{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -202,6 +203,8 @@ textarea{min-height:76px;resize:vertical}
 {
 const WA='201131102511';
 const M=[
+ {id:'offers',t:'العروض',img:'offers.jpg',n:'عروض لفترة محدودة على وجبات الشواية',g:[[null,[
+  ['o1','عرض نص فرخة مع أرز ومخلل وطحينة',156,0,0,175],['o2','عرض وجبة كفتة مع أرز وطحينة ومخلل',158.4,0,0,180],['o3','عرض شيش طاووق مع أرز ومخلل وعيش',132,0,0,150]]]]},
  {id:'cart',t:'من على العربية',img:'cart.jpg',n:'الطاسة معاها اختيارك أرز أو مكرونة، اكتبه في الملاحظات',v:['ساندوتش','طاسة'],g:[[null,[
   ['kb','كبدة إسكندراني',[30,130],1],['sa','سجق إسكندراني',[35,135],1],['sm','سجق مفروم',[35,135],1],['st','سجق تركي',[40,180],1],
   ['kd','كفتة داود باشا',[35,185]],['sc','سجق بالجبنة والبصل المكرمل',[65,null]],['hm','هوت دوج ميكسيكان',[null,205]]]]]},
@@ -226,6 +229,7 @@ const M=[
   ['w1','مربى سادة',20],['w2','حلاوة سادة',25],['w3','شوكلت بالقشطة',27],['w4','حلاوة بالقشطة',30],['w5','حلاوة بالمربى',30],['w6','مربى بالقشطة',30],['w7','سكلانس',30],['w8','عسل بالقشطة',35],['w9','سكلانس بالعسل',35]]]]}
 ];
 const $=i=>document.getElementById(i);
+const F=n=>Number.isInteger(n)?String(n):(Math.round(n*100)/100).toFixed(2);
 const CID=k=>k.replace(/-0$/,'-s').replace(/-1$/,'-t');
 const S={q:{},t:'d',name:'',addr:'',car:'',notes:''};
 const L={};
@@ -238,9 +242,9 @@ const stp=k=>`<div class="st" data-s="${k}"><button type="button" class="sub" da
 const hotT=h=>h?'<span class="hot">حار</span>':'';
 $('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('')+'<a href="#where" data-n="where">مكاننا</a>';
 $('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img})"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
- s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot])=>Array.isArray(pr)
+ s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot,msg,was])=>Array.isArray(pr)
   ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops"${pr.includes(null)?' style="grid-template-columns:minmax(0,1fr)"':''}>${pr.map((p,i)=>p==null?'':`<div class="op" id="p-${CID(id+'-'+i)}"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
-  :`<div class="it" id="p-${id}"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${pr} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
+  :`<div class="it" id="p-${id}"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${was?`<s class="was">${F(was)}</s>`:''}${F(pr)} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
 
 const lines=()=>Object.entries(S.q).filter(([k,q])=>q>0&&L[k]).map(([k,q])=>({k,q,...L[k]}));
 const fb=(...a)=>{try{window.fbq&&window.fbq(...a)}catch(e){}};
@@ -253,8 +257,8 @@ const total=()=>lines().reduce((a,x)=>a+x.q*x.p,0);
 const count=()=>lines().reduce((a,x)=>a+x.q,0);
 function msg(){
   const ls=lines();
-  let m='أهلاً أكلة هنية، عايز أطلب:\n'+ls.map(x=>`• ${x.q} × ${x.nm}${x.v?' ('+x.v+')':''} = ${x.q*x.p} ج`).join('\n');
-  m+=`\n\nالإجمالي: ${total()} ج`+(S.t==='d'?' (من غير التوصيل)':'');
+  let m='أهلاً أكلة هنية، عايز أطلب:\n'+ls.map(x=>`• ${x.q} × ${x.nm}${x.v?' ('+x.v+')':''} = ${F(x.q*x.p)} ج`).join('\n');
+  m+=`\n\nالإجمالي: ${F(total())} ج`+(S.t==='d'?' (من غير التوصيل)':'');
   m+=`\nنوع الطلب: ${TN[S.t]}`;
   m+=`\nرقم الطلب: ${code()}`;
   if(S.name.trim())m+=`\nالاسم: ${S.name.trim()}`;
@@ -274,11 +278,11 @@ function paint(){
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
   const n=count(),t=total();
   $('bar').classList.toggle('show',n>0);
-  $('barsum').textContent=`${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'} · ${t} ج`;
-  $('sum').innerHTML=lines().map(x=>`<div class="it"><div class="nm"></div><div class="pr">${x.q*x.p} ج</div>${stp(x.k)}</div>`).join('');
+  $('barsum').textContent=`${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'} · ${F(t)} ج`;
+  $('sum').innerHTML=lines().map(x=>`<div class="it"><div class="nm"></div><div class="pr">${F(x.q*x.p)} ج</div>${stp(x.k)}</div>`).join('');
   $('sum').querySelectorAll('.nm').forEach((e,i)=>{const x=lines()[i];e.textContent=x.nm+(x.v?' ('+x.v+')':'')});
   $('sum').querySelectorAll('.st').forEach(e=>{const q=S.q[e.dataset.s]|0;e.querySelector('output').textContent=q;e.classList.toggle('z',!q)});
-  $('tot').textContent=t+' ج';
+  $('tot').textContent=F(t)+' ج';
   $('totNote').textContent=S.t==='d'?'من غير مصاريف التوصيل':'';
   $('wAddr').hidden=S.t!=='d';$('wLoc').hidden=S.t==='d';$('wCar').hidden=S.t!=='c';
   $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
