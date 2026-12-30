@@ -28,7 +28,7 @@ src="https://www.facebook.com/tr?id=1817483082889243&ev=PageView&noscript=1"
 <style>
 :root{--p:#401328;--c:#FEF8EA;--o:#F26617;--k:#2a0a19;--line:rgba(64,19,40,.14);--soft:#f6ead8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:64px;overflow-anchor:none}
 body{margin:0;background:var(--c);color:var(--p);font:600 16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -305,7 +305,7 @@ function start(d){
   $('sh').addEventListener('click',e=>{if(e.target===$('sh'))closeSh()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('open'))closeSh()});
   $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show');return}const c=code();if(!SENT.has(c)){SENT.add(c);fb('track','Purchase',{...fbItems(),order_id:c},{eventID:c})}});
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===x.target.id));const on=document.querySelector('#nav a.on');on&&on.scrollIntoView({block:'nearest',inline:'center'})}}),{rootMargin:'-45% 0px -50% 0px'});
+  let cur='';const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||x.target.id===cur)return;cur=x.target.id;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===cur));const on=document.querySelector('#nav a.on'),n=$('nav');if(on&&n){const r=on.getBoundingClientRect(),nr=n.getBoundingClientRect();n.scrollBy({left:(r.left+r.width/2)-(nr.left+nr.width/2),behavior:'auto'})}}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
   const deep=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById('p-'+h);if(!el)return;
     const k=h.replace(/-s$/,'-0').replace(/-t$/,'-1'),it=L[k]||L[h];
