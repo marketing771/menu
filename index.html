@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو أكلة هنية</title>
 <meta name="claude:search" content="منيو أكلة هنية للطلب أونلاين: العميل يختار الأصناف والكميات من ساندوتشات العربية والشواية والقلاية والفطار والحلو، ويكتب اسمه وعنوانه، ويبعت الطلب كله في رسالة واتساب واحدة. صفحة موبايل بألوان البراند البرقوقي والكريمي والبرتقالي مع صور أكل حقيقية. شبه منيو مطعم إلكتروني أو عربة تسوق.">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1817483082889243');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1817483082889243&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Marhey:wght@700&display=swap" rel="stylesheet">
@@ -183,6 +200,13 @@ $('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban"
   :`<div class="it"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${pr} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
 
 const lines=()=>Object.entries(S.q).filter(([k,q])=>q>0&&L[k]).map(([k,q])=>({k,q,...L[k]}));
+const CID=k=>k.replace(/-0$/,'-s').replace(/-1$/,'-t');
+const fb=(...a)=>{try{window.fbq&&window.fbq(...a)}catch(e){}};
+(()=>{try{const u=new URLSearchParams(location.search);if(u.get('fbclid')||/^(fb|facebook|ig|instagram|meta)/i.test(u.get('utm_source')||''))localStorage.setItem('ah-src',JSON.stringify({s:'F',t:Date.now()}))}catch(e){}})();
+const src=()=>{try{const o=JSON.parse(localStorage.getItem('ah-src')||'null');if(o&&o.s==='F'&&Date.now()-o.t<7*864e5)return 'F'}catch(e){}return 'W'};
+let OC=null;const SENT=new Set();
+const code=()=>OC||(OC=src()+'-'+(1000+Math.floor(Math.random()*9000)));
+const fbItems=()=>{const ls=lines();return{content_ids:ls.map(x=>CID(x.k)),contents:ls.map(x=>({id:CID(x.k),quantity:x.q,item_price:x.p})),content_type:'product',num_items:count(),value:total(),currency:'EGP'}};
 const total=()=>lines().reduce((a,x)=>a+x.q*x.p,0);
 const count=()=>lines().reduce((a,x)=>a+x.q,0);
 function msg(){
@@ -190,6 +214,7 @@ function msg(){
   let m='أهلاً أكلة هنية، عايز أطلب:\n'+ls.map(x=>`• ${x.q} × ${x.nm}${x.v?' ('+x.v+')':''} = ${x.q*x.p} ج`).join('\n');
   m+=`\n\nالإجمالي: ${total()} ج`+(S.t==='d'?' (من غير التوصيل)':'');
   m+=`\nنوع الطلب: ${TN[S.t]}`;
+  m+=`\nرقم الطلب: ${code()}`;
   if(S.name.trim())m+=`\nالاسم: ${S.name.trim()}`;
   if(S.t==='d'&&S.addr.trim())m+=`\nالعنوان: ${S.addr.trim()}`;
   if(S.t==='c'&&S.car.trim())m+=`\nالعربية: ${S.car.trim()}`;
@@ -219,7 +244,7 @@ function paint(){
   if(n===0&&$('sh').classList.contains('open'))closeSh();
 }
 function save(){try{localStorage.setItem('ah-me',JSON.stringify({name:S.name,addr:S.addr,car:S.car}))}catch(e){}}
-function openSh(){$('sh').classList.add('open');document.body.style.overflow='hidden';$('close').focus()}
+function openSh(){fb('track','InitiateCheckout',fbItems());$('sh').classList.add('open');document.body.style.overflow='hidden';$('close').focus()}
 function closeSh(){$('sh').classList.remove('open');document.body.style.overflow='';$('open').focus()}
 function start(d){
   Object.assign(S,d||{});
@@ -227,7 +252,7 @@ function start(d){
   $('fName').value=S.name;$('fAddr').value=S.addr;$('fCar').value=S.car;$('fNote').value=S.notes;
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-k]');
-    if(b){const k=b.dataset.k;S.q[k]=Math.max(0,(S.q[k]|0)+(+b.dataset.d));if(!S.q[k])delete S.q[k];paint();return}
+    if(b){const k=b.dataset.k,d=+b.dataset.d;S.q[k]=Math.max(0,(S.q[k]|0)+d);if(!S.q[k])delete S.q[k];OC=null;if(d>0&&L[k])fb('track','AddToCart',{content_ids:[CID(k)],content_name:L[k].nm+(L[k].v?' ('+L[k].v+')':''),content_type:'product',value:L[k].p,currency:'EGP'});paint();return}
     const t=e.target.closest('#seg button');if(t){S.t=t.dataset.t;paint();return}
     const a=e.target.closest('#nav a');if(a){e.preventDefault();$(a.dataset.n).scrollIntoView({behavior:'smooth'})}
   });
@@ -236,7 +261,7 @@ function start(d){
   $('close').addEventListener('click',closeSh);
   $('sh').addEventListener('click',e=>{if(e.target===$('sh'))closeSh()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('open'))closeSh()});
-  $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show')}});
+  $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show');return}const c=code();if(!SENT.has(c)){SENT.add(c);fb('track','Purchase',{...fbItems(),order_id:c},{eventID:c})}});
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===x.target.id));const on=document.querySelector('#nav a.on');on&&on.scrollIntoView({block:'nearest',inline:'center'})}}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
   window.claude?.hot?.snapshot?.(()=>S);
