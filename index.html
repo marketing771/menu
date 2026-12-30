@@ -79,10 +79,26 @@ button{cursor:pointer}
 .nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--p);text-decoration:none;font-weight:900;font-size:15px;white-space:nowrap}
 .nav a.on{background:var(--p);color:var(--c)}
 </style>
+<style>
+.loc{background:#2e0d1d;color:var(--c);padding:12px 16px}
+.loc .wrap{display:flex;align-items:center;gap:12px}
+.loc .pin{flex:none;color:var(--o)}
+.loc .ad{flex:1;font-weight:800;font-size:14px;line-height:1.45}
+.loc .ad b{display:block;font-size:16px;font-weight:900}
+.mapbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--o);color:var(--c);border:3px solid var(--k);box-shadow:0 4px 0 var(--k);text-decoration:none;font-weight:900;font-size:15px;white-space:nowrap}
+</style>
+<section class="loc">
+  <div class="wrap">
+    <span class="pin"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg></span>
+    <div class="ad"><b>بجوار أنتخة كافيه</b>الشيخ زايد · الحي التالت · المجاورة التالتة · عمارة ٤١</div>
+    <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Akla%20Haneya&amp;destination_place_id=ChIJn0W7pb5bWBQReletcjZ0lgg" target="_blank" rel="noopener" data-ev="FindLocation" data-from="top">اللوكيشن</a>
+  </div>
+</section>
+
 <nav class="nav"><div class="scroll wrap" id="nav"></div></nav>
 
 <style>
-main{padding:0 0 130px}
+main{padding:0 0 10px}
 .sec{padding:22px 16px 6px}
 .ban{height:150px;border-radius:20px;background:var(--soft) center/cover;margin-bottom:14px}
 .sec h2{margin:0;font:700 30px/1.1 Marhey,Cairo,sans-serif;color:var(--p)}
@@ -106,6 +122,30 @@ main{padding:0 0 130px}
 .st.z .sub,.st.z output{display:none}
 </style>
 <main class="wrap" id="menu"></main>
+
+<style>
+.where{padding:26px 16px 150px}
+.where h2{margin:0;font:700 30px/1.1 Marhey,Cairo,sans-serif}
+.where .addr{margin:10px 0 0;font-weight:800;font-size:17px;line-height:1.6}
+.where .addr b{color:var(--o)}
+.where iframe{display:block;width:100%;height:240px;border:0;border-radius:20px;margin-top:14px;background:var(--soft)}
+.where .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.where .btns a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;text-decoration:none;font-weight:900;font-size:16px;text-align:center;line-height:1.2;padding:4px 8px}
+.where .go{background:var(--o);color:var(--c);border:3px solid var(--k);box-shadow:0 4px 0 var(--k)}
+.where .call{background:var(--p);color:var(--c);flex-direction:column;gap:2px}
+.where .call span{direction:ltr}
+.where .tip{margin:12px 0 0;font-size:14px;font-weight:800;color:#8a5a44}
+</style>
+<section class="sec where wrap" id="where">
+  <h2>مكاننا</h2>
+  <p class="addr">الشيخ زايد · الحي التالت · المجاورة التالتة · عمارة ٤١<br><b>بجوار أنتخة كافيه</b></p>
+  <iframe title="خريطة مكان أكلة هنية" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=30.0371596,31.006176&amp;z=17&amp;output=embed"></iframe>
+  <div class="btns">
+    <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Akla%20Haneya&amp;destination_place_id=ChIJn0W7pb5bWBQReletcjZ0lgg" target="_blank" rel="noopener" data-ev="FindLocation" data-from="map"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>خدني للمحل</a>
+    <a class="call" href="tel:+201131102511" data-ev="Contact" data-from="call">اتصل بينا<span>01131102511</span></a>
+  </div>
+  <p class="tip">جاي بالعربية؟ اركن قدام المحل واطلب، والأكل يجيلك لحد الشباك.</p>
+</section>
 
 <style>
 .bar{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(254,248,234,0),var(--c) 30%);transform:translateY(120%);transition:transform .25s}
@@ -145,6 +185,7 @@ textarea{min-height:76px;resize:vertical}
     <input id="fName" autocomplete="name" placeholder="مثلاً: أحمد">
     <div id="wAddr"><label for="fAddr">العنوان بالتفصيل في الشيخ زايد</label>
     <textarea id="fAddr" autocomplete="street-address" placeholder="الحي، المجاورة، رقم العمارة، الدور والشقة، وعلامة مميزة"></textarea></div>
+    <div id="wLoc" hidden><p class="hint" style="margin-top:12px">المحل: الشيخ زايد · الحي التالت · المجاورة التالتة · عمارة ٤١ · بجوار أنتخة كافيه. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Akla%20Haneya&amp;destination_place_id=ChIJn0W7pb5bWBQReletcjZ0lgg" target="_blank" rel="noopener" data-ev="FindLocation" data-from="checkout" style="color:var(--o);font-weight:900">افتح اللوكيشن</a></p></div>
     <div id="wCar" hidden><label for="fCar">العربية</label>
     <input id="fCar" placeholder="نوعها ولونها، مثلاً: كيا سيراتو فضي">
     <p class="hint">اركن قدام المحل بجوار أنتخة كافيه، والطلب يجيلك لحد الشباك</p></div>
@@ -193,7 +234,7 @@ M.forEach(s=>s.g.forEach(([,items])=>items.forEach(([id,nm,pr,hot,msg])=>{
 })));
 const stp=k=>`<div class="st" data-s="${k}"><button type="button" class="sub" data-k="${k}" data-d="-1" aria-label="أقل">−</button><output>0</output><button type="button" class="add" data-k="${k}" data-d="1" aria-label="زوّد">+</button></div>`;
 const hotT=h=>h?'<span class="hot">حار</span>':'';
-$('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('');
+$('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('')+'<a href="#where" data-n="where">مكاننا</a>';
 $('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img})"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
  s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot])=>Array.isArray(pr)
   ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops">${pr.map((p,i)=>p==null?`<div class="op na"><span class="l">${s.v[i]}<b>مش متاح</b></span></div>`:`<div class="op"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
@@ -238,7 +279,7 @@ function paint(){
   $('sum').querySelectorAll('.st').forEach(e=>{const q=S.q[e.dataset.s]|0;e.querySelector('output').textContent=q;e.classList.toggle('z',!q)});
   $('tot').textContent=t+' ج';
   $('totNote').textContent=S.t==='d'?'من غير مصاريف التوصيل':'';
-  $('wAddr').hidden=S.t!=='d';$('wCar').hidden=S.t!=='c';
+  $('wAddr').hidden=S.t!=='d';$('wLoc').hidden=S.t==='d';$('wCar').hidden=S.t!=='c';
   $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
   if(!problem())$('err').classList.remove('show');
   if(n===0&&$('sh').classList.contains('open'))closeSh();
@@ -251,6 +292,7 @@ function start(d){
   if(!S.name&&!S.addr&&!S.car){try{Object.assign(S,JSON.parse(localStorage.getItem('ah-me')||'{}'))}catch(e){}}
   $('fName').value=S.name;$('fAddr').value=S.addr;$('fCar').value=S.car;$('fNote').value=S.notes;
   document.addEventListener('click',e=>{
+    const ev=e.target.closest('[data-ev]');if(ev)fb('track',ev.dataset.ev,{content_category:ev.dataset.from||''});
     const b=e.target.closest('[data-k]');
     if(b){const k=b.dataset.k,d=+b.dataset.d;S.q[k]=Math.max(0,(S.q[k]|0)+d);if(!S.q[k])delete S.q[k];OC=null;if(d>0&&L[k])fb('track','AddToCart',{content_ids:[CID(k)],content_name:L[k].nm+(L[k].v?' ('+L[k].v+')':''),content_type:'product',value:L[k].p,currency:'EGP'});paint();return}
     const t=e.target.closest('#seg button');if(t){S.t=t.dataset.t;paint();return}
