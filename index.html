@@ -115,6 +115,7 @@ main{padding:0 0 10px}
 .op .l{font-size:14px;font-weight:800;line-height:1.2}
 .op .l b{display:block;color:var(--o);font-size:15px}
 .op.na{opacity:.45}
+.hl{animation:hl 2.6s ease-out 2;border-radius:14px}@keyframes hl{0%,60%{background:#ffd9bf;box-shadow:0 0 0 4px #F26617}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
 .st{display:flex;align-items:center;gap:2px;flex:none}
 .st button{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--p);font-size:24px;font-weight:900;line-height:1}
 .st button.add{background:var(--p);color:var(--c)}
@@ -225,6 +226,7 @@ const M=[
   ['w1','مربى سادة',20],['w2','حلاوة سادة',25],['w3','شوكلت بالقشطة',27],['w4','حلاوة بالقشطة',30],['w5','حلاوة بالمربى',30],['w6','مربى بالقشطة',30],['w7','سكلانس',30],['w8','عسل بالقشطة',35],['w9','سكلانس بالعسل',35]]]]}
 ];
 const $=i=>document.getElementById(i);
+const CID=k=>k.replace(/-0$/,'-s').replace(/-1$/,'-t');
 const S={q:{},t:'d',name:'',addr:'',car:'',notes:''};
 const L={};
 const TN={d:'توصيل للبيت',c:'أكل في العربية',p:'استلام من المحل'};
@@ -237,11 +239,10 @@ const hotT=h=>h?'<span class="hot">حار</span>':'';
 $('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('')+'<a href="#where" data-n="where">مكاننا</a>';
 $('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img})"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
  s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot])=>Array.isArray(pr)
-  ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops">${pr.map((p,i)=>p==null?`<div class="op na"><span class="l">${s.v[i]}<b>مش متاح</b></span></div>`:`<div class="op"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
-  :`<div class="it"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${pr} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
+  ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops">${pr.map((p,i)=>p==null?`<div class="op na"><span class="l">${s.v[i]}<b>مش متاح</b></span></div>`:`<div class="op" id="p-${CID(id+'-'+i)}"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
+  :`<div class="it" id="p-${id}"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${pr} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
 
 const lines=()=>Object.entries(S.q).filter(([k,q])=>q>0&&L[k]).map(([k,q])=>({k,q,...L[k]}));
-const CID=k=>k.replace(/-0$/,'-s').replace(/-1$/,'-t');
 const fb=(...a)=>{try{window.fbq&&window.fbq(...a)}catch(e){}};
 (()=>{try{const u=new URLSearchParams(location.search);if(u.get('fbclid')||/^(fb|facebook|ig|instagram|meta)/i.test(u.get('utm_source')||''))localStorage.setItem('ah-src',JSON.stringify({s:'F',t:Date.now()}))}catch(e){}})();
 const src=()=>{try{const o=JSON.parse(localStorage.getItem('ah-src')||'null');if(o&&o.s==='F'&&Date.now()-o.t<7*864e5)return 'F'}catch(e){}return 'W'};
@@ -306,6 +307,11 @@ function start(d){
   $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show');return}const c=code();if(!SENT.has(c)){SENT.add(c);fb('track','Purchase',{...fbItems(),order_id:c},{eventID:c})}});
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===x.target.id));const on=document.querySelector('#nav a.on');on&&on.scrollIntoView({block:'nearest',inline:'center'})}}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+  const deep=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById('p-'+h);if(!el)return;
+    const k=h.replace(/-s$/,'-0').replace(/-t$/,'-1'),it=L[k]||L[h];
+    el.scrollIntoView({block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');
+    if(it)fb('track','ViewContent',{content_ids:[h],content_name:it.nm+(it.v?' ('+it.v+')':''),content_type:'product',value:it.p,currency:'EGP'})};
+  addEventListener('hashchange',deep);setTimeout(deep,350);
   window.claude?.hot?.snapshot?.(()=>S);
   paint();
 }
