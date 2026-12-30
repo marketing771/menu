@@ -40,7 +40,7 @@ button{cursor:pointer}
 <body>
 
 <style>
-.hero{position:relative;height:min(46vh,420px);min-height:300px;background:var(--p) url(hero.jpg) center 55%/cover;color:var(--c)}
+.hero{position:relative;height:min(46vh,420px);min-height:300px;background:var(--p) url(hero.jpg?v=2) center 55%/cover;color:var(--c)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(64,19,40,.35),rgba(64,19,40,0) 30%,rgba(42,10,25,.92))}
 .hero img{position:absolute;left:16px;top:16px;width:84px;height:auto;border-radius:16px;z-index:2;box-shadow:0 6px 18px rgba(20,4,10,.35)}
 .hero .tx{position:absolute;inset-inline:20px;bottom:22px;z-index:2;max-width:680px;margin:0 auto}
@@ -241,7 +241,7 @@ M.forEach(s=>s.g.forEach(([,items])=>items.forEach(([id,nm,pr,hot,msg])=>{
 const stp=k=>`<div class="st" data-s="${k}"><button type="button" class="sub" data-k="${k}" data-d="-1" aria-label="أقل">−</button><output>0</output><button type="button" class="add" data-k="${k}" data-d="1" aria-label="زوّد">+</button></div>`;
 const hotT=h=>h?'<span class="hot">حار</span>':'';
 $('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('')+'<a href="#where" data-n="where">مكاننا</a>';
-$('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img})"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
+$('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img}?v=2)"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
  s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot,msg,was])=>Array.isArray(pr)
   ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops"${pr.includes(null)?' style="grid-template-columns:minmax(0,1fr)"':''}>${pr.map((p,i)=>p==null?'':`<div class="op" id="p-${CID(id+'-'+i)}"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
   :`<div class="it" id="p-${id}"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${was?`<s class="was">${F(was)}</s>`:''}${F(pr)} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
