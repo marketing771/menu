@@ -239,7 +239,7 @@ const hotT=h=>h?'<span class="hot">حار</span>':'';
 $('nav').innerHTML=M.map(s=>`<a href="#${s.id}" data-n="${s.id}">${s.t}</a>`).join('')+'<a href="#where" data-n="where">مكاننا</a>';
 $('menu').innerHTML=M.map(s=>`<section class="sec" id="${s.id}"><div class="ban" style="background-image:url(${s.img})"></div><h2>${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}`+
  s.g.map(([gt,items])=>(gt?`<div class="grp">${gt}</div>`:'')+items.map(([id,nm,pr,hot])=>Array.isArray(pr)
-  ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops">${pr.map((p,i)=>p==null?`<div class="op na"><span class="l">${s.v[i]}<b>مش متاح</b></span></div>`:`<div class="op" id="p-${CID(id+'-'+i)}"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
+  ?`<div class="var"><div class="nm">${nm}${hotT(hot)}</div><div class="ops"${pr.includes(null)?' style="grid-template-columns:minmax(0,1fr)"':''}>${pr.map((p,i)=>p==null?'':`<div class="op" id="p-${CID(id+'-'+i)}"><span class="l">${s.v[i]}<b>${p} ج</b></span>${stp(id+'-'+i)}</div>`).join('')}</div></div>`
   :`<div class="it" id="p-${id}"><div class="nm">${nm}${hotT(hot)}</div><div class="pr">${pr} ج</div>${stp(id)}</div>`).join('')).join('')+'</section>').join('');
 
 const lines=()=>Object.entries(S.q).filter(([k,q])=>q>0&&L[k]).map(([k,q])=>({k,q,...L[k]}));
