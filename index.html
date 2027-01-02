@@ -214,6 +214,7 @@ textarea{min-height:76px;resize:vertical}
 {
 const WA='201131102511';
 const GIFT=550;
+const HOOK='';
 const UPS=['f2','x5','x2','x1','x9'];
 const M=[
  {id:'offers',t:'العروض',img:'offers.jpg',n:'عروض لفترة محدودة على وجبات الشواية · وأي طلب فوق 550 ج عليه 2 سمبوسك هدية 🎁',g:[[null,[
@@ -281,6 +282,7 @@ function msg(){
   if(S.notes.trim())m+=`\nملاحظات: ${S.notes.trim()}`;
   return m;
 }
+function logOrder(c){if(!HOOK)return;try{const d={code:c,src:c[0],type:TN[S.t],name:S.name.trim(),addr:S.t==='d'?S.addr.trim():'',car:S.t==='c'?S.car.trim():'',notes:S.notes.trim(),items:lines().map(x=>`${x.q} × ${x.nm}${x.v?' ('+x.v+')':''}`).join(' | '),count:count(),total:total(),gift:total()>=GIFT?'2 سمبوسك':''};navigator.sendBeacon(HOOK,new Blob([JSON.stringify(d)],{type:'text/plain'}))}catch(e){}}
 function problem(){
   if(!count())return 'اختار صنف واحد على الأقل';
   if(!S.name.trim())return 'اكتب اسمك';
@@ -328,7 +330,7 @@ function start(d){
   $('close').addEventListener('click',closeSh);
   $('sh').addEventListener('click',e=>{if(e.target===$('sh'))closeSh()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('open'))closeSh()});
-  $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show');return}const c=code();if(!SENT.has(c)){SENT.add(c);fb('track','Purchase',{...fbItems(),order_id:c},{eventID:c})}});
+  $('send').addEventListener('click',e=>{const p=problem();if(p){e.preventDefault();$('err').textContent=p;$('err').classList.add('show');return}const c=code();if(!SENT.has(c)){SENT.add(c);fb('track','Purchase',{...fbItems(),order_id:c},{eventID:c});logOrder(c)}});
   let cur='';const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||x.target.id===cur)return;cur=x.target.id;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===cur));const on=document.querySelector('#nav a.on'),n=$('nav');if(on&&n){const r=on.getBoundingClientRect(),nr=n.getBoundingClientRect();n.scrollBy({left:(r.left+r.width/2)-(nr.left+nr.width/2),behavior:'auto'})}}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
   const deep=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById('p-'+h);if(!el)return;
