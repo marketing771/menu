@@ -179,12 +179,21 @@ textarea{min-height:76px;resize:vertical}
 .send{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:58px;border-radius:18px;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:900;font-size:19px;border:3px solid #0d4d29;box-shadow:0 5px 0 #0d4d29}
 .alt{margin:14px 0 0;text-align:center;font-size:14px;font-weight:800;color:#8a5a44}
 .alt b{direction:ltr;display:inline-block;color:var(--p)}
+.ups{margin:10px 0 2px}.ups h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--p)}
+.ups .ch{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.ups .ch::-webkit-scrollbar{display:none}
+.ups button{flex:0 0 auto;border:2px solid var(--p);background:#fff;color:var(--p);border-radius:999px;padding:7px 14px;font:800 14px Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+.ups button b{color:var(--o);margin-right:4px}.ups button:active{transform:scale(.96)}
+.gift{margin:8px 0 2px;padding:10px 14px;border-radius:14px;background:#fff3e8;border:2px dashed var(--o);font-weight:900;font-size:15px;color:var(--p)}
+.gift.ok{background:var(--o);border-style:solid;color:#fff}
+.gift .gb{height:7px;border-radius:9px;background:#f6d7c2;margin-top:7px;overflow:hidden}.gift .gb i{display:block;height:100%;background:var(--o);border-radius:9px}
 </style>
 <div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="bx">
     <div class="hd"><h3 id="shT">طلبك</h3><button type="button" class="x" id="close" aria-label="رجوع للمنيو">×</button></div>
     <div class="sum" id="sum"></div>
+    <div class="ups" id="ups"></div>
     <div class="tot"><div>الإجمالي<small id="totNote">من غير مصاريف التوصيل</small></div><b id="tot"></b></div>
+    <div class="gift" id="gift"></div>
     <label for="fName">اسمك</label>
     <input id="fName" autocomplete="name" placeholder="مثلاً: أحمد">
     <div id="wAddr"><label for="fAddr">العنوان بالتفصيل في الشيخ زايد</label>
@@ -204,8 +213,10 @@ textarea{min-height:76px;resize:vertical}
 <script>
 {
 const WA='201131102511';
+const GIFT=550;
+const UPS=['f2','x5','x2','x1','x9'];
 const M=[
- {id:'offers',t:'العروض',img:'offers.jpg',n:'عروض لفترة محدودة على وجبات الشواية',g:[[null,[
+ {id:'offers',t:'العروض',img:'offers.jpg',n:'عروض لفترة محدودة على وجبات الشواية · وأي طلب فوق 550 ج عليه 2 سمبوسك هدية 🎁',g:[[null,[
   ['o1','عرض نص فرخة مع أرز ومخلل وطحينة',160,0,0,175],['o2','عرض وجبة كفتة مع أرز وطحينة ومخلل',160,0,0,180],['o3','عرض شيش طاووق مع أرز ومخلل وعيش',140,0,0,150]]]]},
  {id:'cart',t:'من على العربية',img:'cart.jpg',n:'الطاسة معاها اختيارك أرز أو مكرونة، اكتبه في الملاحظات',v:['ساندوتش','طاسة'],g:[[null,[
   ['kb','كبدة إسكندراني',[30,130],1],['sa','سجق إسكندراني',[35,135],1],['sm','سجق مفروم',[35,135],1],['st','سجق تركي',[40,180],1],
@@ -261,6 +272,7 @@ function msg(){
   const ls=lines();
   let m='أهلاً أكلة هنية، عايز أطلب:\n'+ls.map(x=>`• ${x.q} × ${x.nm}${x.v?' ('+x.v+')':''} = ${F(x.q*x.p)} ج`).join('\n');
   m+=`\n\nالإجمالي: ${F(total())} ج`+(S.t==='d'?' (من غير التوصيل)':'');
+  if(total()>=GIFT)m+=`\n🎁 هدية: 2 سمبوسك (الطلب فوق ${GIFT} ج)`;
   m+=`\nنوع الطلب: ${TN[S.t]}`;
   m+=`\nرقم الطلب: ${code()}`;
   if(S.name.trim())m+=`\nالاسم: ${S.name.trim()}`;
@@ -284,6 +296,12 @@ function paint(){
   $('sum').innerHTML=lines().map(x=>`<div class="it"><div class="nm"></div><div class="pr">${F(x.q*x.p)} ج</div>${stp(x.k)}</div>`).join('');
   $('sum').querySelectorAll('.nm').forEach((e,i)=>{const x=lines()[i];e.textContent=x.nm+(x.v?' ('+x.v+')':'')});
   $('sum').querySelectorAll('.st').forEach(e=>{const q=S.q[e.dataset.s]|0;e.querySelector('output').textContent=q;e.classList.toggle('z',!q)});
+  const up=UPS.filter(k=>L[k]&&!(S.q[k]>0));
+  $('ups').hidden=!up.length;
+  $('ups').innerHTML=up.length?'<h4>ضيف معاهم؟</h4><div class="ch">'+up.map(k=>`<button type="button" data-k="${k}" data-d="1">+ ${L[k].nm}<b>${F(L[k].p)} ج</b></button>`).join('')+'</div>':'';
+  const g=$('gift');
+  if(t>=GIFT){g.className='gift ok';g.textContent=`🎁 طلبك فوق ${GIFT} ج، وهتاخد 2 سمبوسك هدية`}
+  else{g.className='gift';g.innerHTML=`ضيف ${F(GIFT-t)} ج كمان وخد 2 سمبوسك هدية 🎁<div class="gb"><i style="width:${Math.min(100,t/GIFT*100)}%"></i></div>`}
   $('tot').textContent=F(t)+' ج';
   $('totNote').textContent=S.t==='d'?'من غير مصاريف التوصيل':'';
   $('wAddr').hidden=S.t!=='d';$('wLoc').hidden=S.t==='d';$('wCar').hidden=S.t!=='c';
